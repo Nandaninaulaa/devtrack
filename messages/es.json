@@ -1130,7 +1130,8 @@
     },
     "errors": {
       "rateLimited": "GitHub está limitando las solicitudes de tu cuenta. Inténtalo de nuevo en unos minutos.",
-      "loadFailed": "No se pudieron cargar tus pull requests."
+      "loadFailed": "No se pudieron cargar tus pull requests.",
+      "tryAgain": "Intentar de nuevo"
     },
     "stats": {
       "opened": "Abiertos",
