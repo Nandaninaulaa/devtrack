@@ -1130,7 +1130,8 @@
     },
     "errors": {
       "rateLimited": "GitHub is rate limiting your account right now. Try again in a few minutes.",
-      "loadFailed": "We couldn't load your pull requests."
+      "loadFailed": "We couldn't load your pull requests.",
+      "tryAgain": "Try again"
     },
     "stats": {
       "opened": "Opened",
