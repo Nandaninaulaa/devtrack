@@ -61,7 +61,10 @@ function timeAgo(iso: string, locale: string): string {
     0,
     Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000)
   );
-  return new Intl.RelativeTimeFormat(locale, { numeric: "auto" }).format(-days, "day");
+  return new Intl.RelativeTimeFormat(locale, { numeric: "auto" }).format(
+    -days,
+    "day"
+  );
 }
 
 function weekLabel(weekStart: string, locale: string): string {
@@ -129,15 +132,19 @@ export function WeeklyChart({
 }) {
   const t = useTranslations("pullRequests");
   const locale = useLocale();
+  const numberFormat = new Intl.NumberFormat(locale);
   const filterLabel =
     filter === "open" ? t("filters.open") :
     filter === "merged" ? t("filters.merged") : t("filters.all");
   const describeCounts = (week: PullRequestSummary["weeks"][number]) =>
     filter === "open"
-      ? t("chart.weekCounts.opened", { opened: week.opened })
+      ? t("chart.weekCounts.opened", { opened: numberFormat.format(week.opened) })
       : filter === "merged"
-        ? t("chart.weekCounts.merged", { merged: week.merged })
-        : t("chart.weekCounts.all", { opened: week.opened, merged: week.merged });
+        ? t("chart.weekCounts.merged", { merged: numberFormat.format(week.merged) })
+        : t("chart.weekCounts.all", {
+            opened: numberFormat.format(week.opened),
+            merged: numberFormat.format(week.merged),
+          });
 
   const series: Array<{
     key: "opened" | "merged";
@@ -254,7 +261,7 @@ export default function PRMetrics() {
     14
   );
   const rangeLabel = t("range.days", {
-    count: Number(range.replace("d", "")),
+    count: numberFormat.format(Number(range.replace("d", ""))),
   });
 
   const load = useCallback(
@@ -381,13 +388,13 @@ t("errors.rateLimited")
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
             <StatTile
               label={t("stats.opened")}
-              value={String(s.opened)}
+              value={numberFormat.format(s.opened)}
               color={OPENED}
               hint={s.sampled ? t("stats.latestSampled") : undefined}
             />
             <StatTile
               label={t("stats.merged")}
-              value={String(s.merged)}
+              value={numberFormat.format(s.merged)}
               color={MERGED}
               hint={s.closed ? t("stats.closedUnmerged", { count: numberFormat.format(s.closed) }) : undefined}
             />
@@ -474,7 +481,7 @@ t("errors.rateLimited")
                     >
                       {[7, 14, 30].map((d) => (
                         <option key={d} value={d}>
-                          {t("units.days", { count: d })}
+                          {t("units.days", { count: numberFormat.format(d) })}
                         </option>
                       ))}
                     </select>
@@ -522,11 +529,11 @@ t("errors.rateLimited")
                               }}
                               title={
                                 stale
-                                  ? t("open.staleTitle", { days: staleDays })
+                                  ? t("open.staleTitle", { days: numberFormat.format(staleDays) })
                                   : undefined
                               }
                             >
-                              {t("units.daysShort", { count: p.ageDays })}{stale ? " ⚠" : ""}
+                              {t("units.daysShort", { count: numberFormat.format(p.ageDays) })}{stale ? " ⚠" : ""}
                             </span>
                           </a>
                         </li>
@@ -631,7 +638,7 @@ t("errors.rateLimited")
                   <div className="flex items-end justify-between gap-3">
                     <div>
                       <div className="stat-value text-3xl">
-                        {s.reviews.total}
+                        {numberFormat.format(s.reviews.total)}
                       </div>
                       <div className="text-xs text-[var(--muted-foreground)]">
                         {t("reviews.submitted")}
@@ -642,7 +649,7 @@ t("errors.rateLimited")
                       title={t("reviews.prsReviewedTitle")}
                     >
                       <div className="stat-value text-3xl">
-                        {s.reviews.prsReviewed}
+                        {numberFormat.format(s.reviews.prsReviewed)}
                         {s.reviews.sampled ? "+" : ""}
                       </div>
                       <div className="text-xs text-[var(--muted-foreground)]">
@@ -696,7 +703,7 @@ t("errors.rateLimited")
                               className="h-2.5 w-2.5"
                               style={{ background: REVIEW_COLORS[k] }}
                             />
-                            {label} {s.reviews[k]}
+                            {label} {numberFormat.format(s.reviews[k])}
                           </span>
                         ))}
                       </div>
@@ -721,7 +728,7 @@ t("errors.rateLimited")
                             />
                           </a>
                           <span className="shrink-0 text-[var(--muted-foreground)]">
-                            {r.count}
+                            {numberFormat.format(r.count)}
                           </span>
                         </li>
                       ))}
