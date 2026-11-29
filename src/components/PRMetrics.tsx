@@ -406,7 +406,7 @@ t("errors.rateLimited")
             />
             <StatTile
               label={t("stats.lines")}
-              value={`+${s.additions.toLocaleString()}`}
+              value={`+${numberFormat.format(s.additions)}`}
               color={STALE}
               hint={t("stats.linesRemoved", { count: numberFormat.format(s.deletions) })}
             />
