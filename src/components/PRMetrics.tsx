@@ -279,7 +279,14 @@ t("errors.rateLimited")
             throw new Error(t("errors.loadFailed"));
           setSummary(data.summary);
         })
-        .catch((e: Error) => setError(e.message))
+        .catch((e: Error) => {
+          const message = e.message;
+          setError(
+            message === t("errors.rateLimited") || message === t("errors.loadFailed")
+              ? message
+              : t("errors.loadFailed")
+          );
+        })
         .finally(() => setLoading(false));
     },
     [range, selectedAccount, t]
@@ -363,7 +370,7 @@ t("errors.rateLimited")
         <div className="border-2 border-red-500/40 p-4 text-sm">
           <p className="text-[var(--card-foreground)]">{error}</p>
           <button type="button" onClick={() => load()} className="px-btn mt-3">
-            Try again
+            {t("errors.tryAgain")}
           </button>
         </div>
       ) : s ? (
@@ -561,7 +568,7 @@ t("errors.rateLimited")
                             className="shrink-0 font-pixel text-[10px] uppercase text-[var(--muted-foreground)]"
                             title={t("merged.timeFromOpening")}
                           >
-                            {formatDuration(p.hoursToMerge)}
+                            {formatDuration(p.hoursToMerge, locale)}
                           </span>
                         </a>
                       </li>
@@ -648,9 +655,6 @@ t("errors.rateLimited")
                       t("reviews.comparePrompt")
                     ) : (
                       <>
-                        <span className="font-pixel text-[var(--card-foreground)]">
-                          {reviewRatio}
-                        </span>{" "}
                         {t(
                           reviewRatio === 1 ? "reviews.ratioOne" : "reviews.ratioMany",
                           { ratio: numberFormat.format(reviewRatio) }
