@@ -276,7 +276,7 @@ export default function PRMetrics() {
         .then(async (r) => {
           if (r.status === 429)
             throw new Error(
-t("errors.rateLimited")
+                t("errors.rateLimited")
             );
           if (!r.ok) throw new Error(t("errors.loadFailed"));
           return r.json();
@@ -396,7 +396,13 @@ t("errors.rateLimited")
               label={t("stats.merged")}
               value={numberFormat.format(s.merged)}
               color={MERGED}
-              hint={s.closed ? t("stats.closedUnmerged", { count: numberFormat.format(s.closed) }) : undefined}
+              hint={
+                s.closed
+                  ? t("stats.closedUnmerged", {
+                      count: numberFormat.format(s.closed),
+                    })
+                  : undefined
+              }
             />
             <StatTile
               label={t("stats.mergeRate")}
@@ -422,7 +428,9 @@ t("errors.rateLimited")
               label={t("stats.lines")}
               value={`+${numberFormat.format(s.additions)}`}
               color={STALE}
-              hint={t("stats.linesRemoved", { count: numberFormat.format(s.deletions) })}
+              hint={t("stats.linesRemoved", {
+                count: numberFormat.format(s.deletions),
+              })}
             />
           </div>
 
@@ -663,10 +671,14 @@ t("errors.rateLimited")
                     ) : (
                       <>
                         {t(
-                          reviewRatio === 1 ? "reviews.ratioOne" : "reviews.ratioMany",
+                          reviewRatio === 1
+                            ? "reviews.ratioOne"
+                            : "reviews.ratioMany",
                           { ratio: numberFormat.format(reviewRatio) }
                         )}
-                        {s.reviews.sampled ? ` (${t("reviews.latestSampled")})` : ""}.
+                        {s.reviews.sampled
+                          ? ` (${t("reviews.latestSampled")})`
+                          : ""}.
                       </>
                     )}
                   </p>
